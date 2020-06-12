@@ -1,4 +1,3 @@
-Welcome to the BlurME wiki!
+Welcome to the BlurME Documentation!
 
-1. [Init](https://github.com/ThatGeekyWeeb/BlurME/wiki/Init)
-2. 
+# 1. [Init](https://github.com/ThatGeekyWeeb/BlurME/wiki/Init)
