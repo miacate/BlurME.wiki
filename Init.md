@@ -12,7 +12,7 @@ do
   esac
 done
 KDEB () {
-    dbus-send --session --dest=org.kde.plasmashell --type=method_call /PlasmaShell org.kde.PlasmaShell.evaluateScript 'string:var Desktops = desktops();for (i=0;i<Desktops.length;i++) {d = Desktops[i];d.wallpaperPlugin = "org.kde.image";d.currentConfigGroup = Array("Wallpaper","org.kde.image","General");d.writeConfig("Image", "file:///'$wp_blur'");}'
+    dbus-send --session --dest=org.kde.plasmashell --type=method_call /PlasmaShell org.kde.PlasmaShell.evaluateScript 'string:var Desktops = desktops();for (i=0;i<Desktops.length;i++) {d = Desktops[i];d.wallpaperPlugin = "org.kfunde.image";d.currentConfigGroup = Array("Wallpaper","org.kde.image","General");d.writeConfig("Image", "file:///'$wp_blur'");}'
 }
 KDEW () {
     dbus-send --session --dest=org.kde.plasmashell --type=method_call /PlasmaShell org.kde.PlasmaShell.evaluateScript 'string:var Desktops = desktops();for (i=0;i<Desktops.length;i++) {d = Desktops[i];d.wallpaperPlugin = "org.kde.image";d.currentConfigGroup = Array("Wallpaper","org.kde.image","General");d.writeConfig("Image", "file://'$wp'");}'
@@ -41,6 +41,24 @@ done
 getopts is used here to setup BlurME to use Flags! 
 \
 This allows for custom amounts of Blur, easy Wallpaper setting, Window max's, and `output.png`!
+
+# `KDEW`/`KDEB`
+```
+KDEB () {
+    dbus-send --session --dest=org.kde.plasmashell --type=method_call /PlasmaShell org.kde.PlasmaShell.evaluateScript 'string:var Desktops = desktops();for (i=0;i<Desktops.length;i++) {d = Desktops[i];d.wallpaperPlugin = "org.kde.image";d.currentConfigGroup = Array("Wallpaper","org.kde.image","General");d.writeConfig("Image", "file:///'$wp_blur'");}'
+}
+```
+and
+```
+KDEW () {
+    dbus-send --session --dest=org.kde.plasmashell --type=method_call /PlasmaShell org.kde.PlasmaShell.evaluateScript 'string:var Desktops = desktops();for (i=0;i<Desktops.length;i++) {d = Desktops[i];d.wallpaperPlugin = "org.kde.image";d.currentConfigGroup = Array("Wallpaper","org.kde.image","General");d.writeConfig("Image", "file:///'$wp'");}'
+}
+```
+are simple functions.
+\
+The main reason for switching to functions, is for Documenting how BlurME works!
+\
+Additionally, it allows the [trap](https://github.com/ThatGeekyWeeb/BlurME/wiki/Init#trap) to be formatted in a simple way. 
 
 # `trap`
 `trap 'echo "SIGINT caught!"; KDEW; exit 1' INT TERM`
