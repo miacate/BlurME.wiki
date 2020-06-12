@@ -1,5 +1,5 @@
+# `-c`
 ```
-
 while sleep 1
 do
 echo "$wp_blur"
